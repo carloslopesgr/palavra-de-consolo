@@ -79,10 +79,10 @@
             border-radius: 8px;
             text-align: left;
             margin-top: 20px;
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.4s ease;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .versiculo {
@@ -131,7 +131,6 @@
             box-sizing: border-box;
         }
         .btn-share:hover { background-color: #1ebc57; }
-        /* ESPAÇO PARA O BANNER DO ADSENSE */
         .ads-space {
             margin: 20px 0;
             padding: 15px;
@@ -149,7 +148,7 @@
 
 <div class="container">
     <h1>🙏 Palavra de Consolo Diária</h1>
-    <p class="subtitle">Como está o seu coração agora? Clique no que mais se aproxima do seu sentimento para receber uma mensagem de fé.</p>
+    <p class="subtitle">Como está o seu coração agora? Clique para receber uma palavra de fé. (Clique novamente para ver outra mensagem!)</p>
 
     <!-- Espaço para seu primeiro anúncio do Google AdSense aqui -->
     <div class="ads-space">[ Espaço reservado para Anúncio AdSense ]</div>
@@ -173,7 +172,7 @@
         <div class="consolo" id="texto-consolo"></div>
         <div class="oracao" id="texto-oracao"></div>
         
-        <!-- Espaço para anúncio logo após o resultado (alta conversão) -->
+        <!-- Espaço para anúncio logo após o resultado -->
         <div class="ads-space">[ Espaço reservado para Anúncio AdSense ]</div>
 
         <a id="btn-share-whatsapp" class="btn-share" href="#" target="_blank">
@@ -184,73 +183,229 @@
 
 <script>
     const baseDeDados = {
-        ansioso: {
-            versiculo: '"Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, com ação de graças, apresentem seus pedidos a Deus."',
-            referencia: "Filipenses 4:6",
-            consolo: "A ansiedade tenta nos convencer de que estamos sozinhos no controle de tudo. Mas Deus te lembra hoje que o fardo não é só seu. Entregue o dia de amanhã nas mãos dEle, pois Ele já preparou o caminho.",
-            oracao: "🙏 Oração rápida: Senhor, cala o barulho dos meus pensamentos e me dá a paz que excede todo o entendimento. Amém."
-        },
-        medo: {
-            versiculo: '"Por que você está com medo? Não fui eu que ordenei? Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar."',
-            referencia: "Josué 1:9",
-            consolo: "O medo é natural da condição humana, mas a coragem vem de saber quem está ao seu lado. Se Deus te chamou para atravessar esse deserto, Ele mesmo te dará as armas e o escudo para vencer.",
-            oracao: "🙏 Oração rápida: Pai, afasta todo pavor do meu coração. Que a Tua presença seja maior que os meus medos. Amém."
-        },
-        triste: {
-            versiculo: '"O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido."',
-            referencia: "Salmos 34:18",
-            consolo: "Sua dor não passa despercebida pelos olhos de Deus. Mesmo no silêncio e nas lágrimas que ninguém vê, Ele está te sustentando. O choro pode durar uma noite, mas a alegria virá pela manhã.",
-            oracao: "🙏 Oração rápida: Deus, cura as feridas do meu peito. Transforma essa tristeza em testemunho e me dá consolo. Amém."
-        },
-        cansado: {
-            versiculo: '"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."',
-            referencia: "Mateus 11:28",
-            consolo: "Você não precisa ser forte o tempo todo. Quando suas forças físicas e emocionais se esgotam, é a graça de Deus que te mantém em pé. Permita-se descansar nos braços do Pai hoje.",
-            oracao: "🙏 Oração rápida: Senhor, renova as minhas energias. Quando eu me sentir fraco, seja Tu a minha força. Amém."
-        },
-        dividas: {
-            versiculo: '"O meu Deus suprirá todas as necessidades de vocês, de acordo com as suas gloriosas riquezas em Cristo Jesus."',
-            referencia: "Filipenses 4:19",
-            consolo: "A escassez e as dívidas tiram o nosso sono e tentam roubar a nossa paz. Mas lembre-se: a sua provisão maior não vem do mundo, vem de Deus. Peça sabedoria para administrar o momento e confie que o Senhor abrirá portas e trará o sustento no tempo certo.",
-            oracao: "🙏 Oração rápida: Pai, entrego a minha vida financeira em tuas mãos. Me dá sabedoria, portas abertas e paz para atravessar esse momento. Amém."
-        },
-        doente: {
-            versiculo: '"Senhor meu Deus, a ti clamei por socorro, e tu me curaste."',
-            referencia: "Salmos 30:2",
-            consolo: "A enfermidade pode abalar o corpo, mas não pode destruir a fé de quem confia no Criador. Deus é o médico dos médicos e ouve cada oração feita em silêncio no leito da dor. Creia no poder da restauração e da paz que Ele derrama sobre você hoje.",
-            oracao: "🙏 Oração rápida: Senhor Deus, estende a Tua mão de cura sobre o meu corpo e sobre a minha vida. Restaura a minha saúde física e espiritual. Amém."
-        },
-        familia: {
-            versiculo: '"Creia no Senhor Jesus, e serão salvos, você e os de sua casa."',
-            referencia: "Atos 16:31",
-            consolo: "As batalhas dentro do lar são as que mais doem, mas nenhuma família está fora do alcance da restauração divina. Continue orando pelos seus; onde há amor e fé, Deus faz o milagre acontecer.",
-            oracao: "🙏 Oração rápida: Pai, derrama a Tua paz sobre a minha casa. Protege minha família de toda divisão e maldade. Amém."
-        },
-        desesperado: {
-            versiculo: '"Porque sou eu que conheço os planos que tenho para vocês", diz o Senhor, "planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro."',
-            referencia: "Jeremias 29:11",
-            consolo: "Quando tudo parece fechar ao redor e a esperança falha, Deus continua trabalhando nos bastidores. Esse não é o fim da sua história, é apenas um capítulo de superação. Não desista agora, o socorro está a caminho.",
-            oracao: "🙏 Oração rápida: Senhor, quando eu não ver saída, me lembra que o Senhor é a própria porta. Sustenta a minha esperança hoje. Amém."
-        },
-        perdido: {
-            versiculo: '"O Senhor te guiará constantemente; satisfará os teus desejos numa terra ressequida e fortalecerá os teus ossos. Você será como um jardim bem regado..."',
-            referencia: "Isaías 58:11",
-            consolo: "Tomar decisões difíceis sem saber para onde ir pode gerar angústia, mas você não caminha sozinho na escuridão. Peça direção ao Espírito Santo; Ele iluminará o seu próximo passo com clareza e paz no coração.",
-            oracao: "🙏 Oração rápida: Pai, ilumina a minha mente e os meus passos. Me mostra qual caminho devo seguir e tira toda confusão de mim. Amém."
-        },
-        grato: {
-            versiculo: '"Deem graças ao Senhor, porque ele é bom. O seu amor dura para sempre!"',
-            referencia: "Salmos 136:1",
-            consolo: "A gratidão abre as janelas do céu! Reconhecer o cuidado de Deus nos pequenos detalhes do dia a dia atrai ainda mais bênçãos e mantém o coração blindado contra o desânimo.",
-            oracao: "🙏 Oração rápida: Obrigada, Senhor, pelo fôlego de vida, pelo pão na mesa e pelo Teu amor incondicional. Amém."
-        }
+        ansioso: [
+            {
+                versiculo: '"Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, com ação de graças, apresentem seus pedidos a Deus."',
+                referencia: "Filipenses 4:6",
+                consolo: "A ansiedade tenta nos convencer de que estamos sozinhos no controle de tudo. Mas Deus te lembra hoje que o fardo não é só seu. Entregue o dia de amanhã nas mãos dEle, pois Ele já preparou o caminho.",
+                oracao: "🙏 Oração rápida: Senhor, cala o barulho dos meus pensamentos e me dá a paz que excede todo o entendimento. Amém."
+            },
+            {
+                versiculo: '"Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês."',
+                referencia: "1 Pedro 5:7",
+                consolo: "Você não foi feito para carregar esse peso todo nos ombros. O Criador do universo se importa com os detalhes da sua vida e pede para você respirar fundo e deixar o controle com Ele hoje.",
+                oracao: "🙏 Oração rápida: Pai, entrego em Tuas mãos tudo aquilo que eu não posso resolver. Cuida do meu coração e da minha mente. Amém."
+            },
+            {
+                versiculo: '"Quando a ansiedade já me dominava no íntimo, o teu consolo trouxe alívio à minha alma."',
+                referencia: "Salmos 94:19",
+                consolo: "Mesmo quando o peito aperta e a mente não para de pensar nos problemas, a presença de Deus é o nosso porto seguro. Ele acalma a tempestade interna e traz clareza para o seu dia.",
+                oracao: "🙏 Oração rápida: Espírito Santo, abraça a minha alma agora. Que o Teu consolo seja maior do que qualquer preocupação. Amém."
+            }
+        ],
+        medo: [
+            {
+                versiculo: '"Por que você está com medo? Não fui eu que ordenei? Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar."',
+                referencia: "Josué 1:9",
+                consolo: "O medo é natural da condição humana, mas a coragem vem de saber quem está ao seu lado. Se Deus te chamou para atravessar esse deserto, Ele mesmo te dará as armas e o escudo para vencer.",
+                oracao: "🙏 Oração rápida: Pai, afasta todo pavor do meu coração. Que a Tua presença seja maior que os meus medos. Amém."
+            },
+            {
+                versiculo: '"O Senhor é a minha luz e a minha salvação; de quem terei medo? O Senhor é a fortaleza da minha vida; a quem temerei?"',
+                referencia: "Salmos 27:1",
+                consolo: "Nenhuma ameaça ou situação difícil é maior do que a luz de Deus na sua vida. Quando você caminha com a certeza de que Ele é o seu protetor, o medo perde a força e a confiança se restaura.",
+                oracao: "🙏 Oração rápida: Senhor, Tu és a minha fortaleza. Me blindas contra todo mal e me fazes caminhar de cabeça erguida. Amém."
+            },
+            {
+                versiculo: '"No dia em que eu temer, hei de confiar em ti."',
+                referencia: "Salmos 56:3",
+                consolo: "A coragem não é a ausência do medo, mas a decisão de confiar em Deus apesar dele. Dê o primeiro passo pela fé hoje, sabendo que o Senhor sustenta cada um dos seus movimentos.",
+                oracao: "🙏 Oração rápida: Meu Deus, quando o medo tentar me paralizar, eu escolho confiar no Teu poder infinito. Amém."
+            }
+        ],
+        triste: [
+            {
+                versiculo: '"O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido."',
+                referencia: "Salmos 34:18",
+                consolo: "Sua dor não passa despercebida pelos olhos de Deus. Mesmo no silêncio e nas lágrimas que ninguém vê, Ele está te sustentando. O choro pode durar uma noite, mas a alegria virá pela manhã.",
+                oracao: "🙏 Oração rápida: Deus, cura as feridas do meu peito. Transforma essa tristeza em testemunho e me dá consolo. Amém."
+            },
+            {
+                versiculo: '"Ele enxugará dos seus olhos toda lágrima. Não haverá mais morte, nem tristeza, nem choro, nem dor..."',
+                referencia: "Apocalipse 21:4",
+                consolo: "Essa dor que você está sentindo hoje não é o fim da história. Deus tem o poder de transformar o luto e a tristeza em renovação. Permita que o amor dEle envolva o seu coração machucado.",
+                oracao: "🙏 Oração rápida: Pai amado, enxuga as minhas lágrimas e traz de volta a alegria de viver ao meu coração. Amém."
+            },
+            {
+                versiculo: '"Bem-aventurados os que choram, pois serão consolados."',
+                referencia: "Mateus 5:4",
+                consolo: "Não há vergonha em chorar. As suas lágrimas são como orações sinceras diante de Deus. Ele recolhe cada uma delas e promete derramar um consolo profundo e verdadeiro sobre a sua vida.",
+                oracao: "🙏 Oração rápida: Senhor Jesus, acolhe a minha dor e me abençoa com a Tua paz que cura qualquer ferida. Amém."
+            }
+        ],
+        cansado: [
+            {
+                versiculo: '"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."',
+                referencia: "Mateus 11:28",
+                consolo: "Você não precisa ser forte o tempo todo. Quando suas forças físicas e emocionais se esgotam, é a graça de Deus que te mantém em pé. Permita-se descansar nos braços do Pai hoje.",
+                oracao: "🙏 Oração rápida: Senhor, renova as minhas energias. Quando eu me sentir fraco, seja Tu a minha força. Amém."
+            },
+            {
+                versiculo: '"Ele fortalece o cansado e dá grande vigor ao que está sem forças."',
+                referencia: "Isaías 40:29",
+                consolo: "Quando você acha que já deu o seu limite e não aguenta mais dar nem um passo, Deus injeta novo ânimo e vigor na sua alma. A sua força não acabou, ela só está sendo renovada pelo Céu.",
+                oracao: "🙏 Oração rápida: Pai, me levanta deste cansaço. Enche o meu corpo e a minha mente com a Tua energia e paz. Amém."
+            },
+            {
+                versiculo: '"A minha graça é suficiente para você, pois o meu poder se aperfeiçoa na fraqueza."',
+                referencia: "2 Coríntios 12:9",
+                consolo: "É justamente quando reconhecemos a nossa limitação humana que o milagre acontece. Descanse sabendo que onde a sua força termina, o poder ilimitado de Deus começa a agir.",
+                oracao: "🙏 Oração rápida: Senhor, na minha fraqueza eu dependo da Tua graça. Sustenta-me em pé mais um dia. Amém."
+            }
+        ],
+        dividas: [
+            {
+                versiculo: '"O meu Deus suprirá todas as necessidades de vocês, de acordo com as suas gloriosas riquezas em Cristo Jesus."',
+                referencia: "Filipenses 4:19",
+                consolo: "A escassez e as dívidas tiram o nosso sono e tentam roubar a nossa paz. Mas lembre-se: a sua provisão maior não vem do mundo, vem de Deus. Peça sabedoria para administrar o momento e confie no sustento dEle.",
+                oracao: "🙏 Oração rápida: Pai, entrego a minha vida financeira em tuas mãos. Me dá sabedoria, portas abertas e paz. Amém."
+            },
+            {
+                versiculo: '"O Senhor te abençoará em tudo o que puseres a mão... tu emprestarás a muitas nações, mas de nenhuma tomarás emprestado."',
+                referencia: "Deuteronômio 15:6",
+                consolo: "Essa fase de aperto financeiro é temporária. Deus quer te dar sabedoria para sair das dívidas e prosperar no fruto do seu trabalho. Organize o pouco com fé, pois Ele multiplicará o muito.",
+                oracao: "🙏 Oração rápida: Senhor, abençoa o trabalho das minhas mãos e me ensina a administrar os meus recursos com sabedoria. Amém."
+            },
+            {
+                versiculo: '"Não devais a ninguém coisa alguma, a não ser o amor com que vos ameis uns aos outros..."',
+                referencia: "Romanos 13:8",
+                consolo: "Deus entende a sua angústia em querer honrar seus compromissos. Mantenha a calma, dê um passo de cada vez e confie que o Senhor vai providenciar as estratégias e portas para a sua liberdade financeira.",
+                oracao: "🙏 Oração rápida: Meu Deus, abre portas de trabalho e provisão para que eu possa quitar tudo o que devo e viver em paz. Amém."
+            }
+        ],
+        doente: [
+            {
+                versiculo: '"Senhor meu Deus, a ti clamei por socorro, e tu me curaste."',
+                referencia: "Salmos 30:2",
+                consolo: "A enfermidade pode abalar o corpo, mas não pode destruir a fé de quem confia no Criador. Deus é o médico dos médicos e ouve cada oração feita em silêncio no leito da dor. Creia na restauração hoje.",
+                oracao: "🙏 Oração rápida: Senhor Deus, estende a Tua mão de cura sobre o meu corpo e sobre a minha vida. Restaura a minha saúde. Amém."
+            },
+            {
+                versiculo: '"Verdadeiramente ele tomou sobre si as nossas enfermidades, e as nossas dores levou sobre si..."',
+                referencia: "Isaías 53:4",
+                consolo: "Você não está lutando contra essa doença sozinho. O próprio Jesus carrega as nossas dores e nos fortalece durante o processo de cura. Tenha fé, pois o milagre da restauração se renova a cada manhã.",
+                oracao: "🙏 Oração rápida: Jesus amado, derrama o Teu poder curador sobre cada célula do meu corpo. Me devolve a saúde e a vida plena. Amém."
+            },
+            {
+                versiculo: '"O Senhor o sustentará em seu leito de enfermidade, e da doença o restaurará."',
+                referencia: "Salmos 41:3",
+                consolo: "Mesmo nos dias em que o corpo falha e o desânimo tenta bater, a mão de Deus está sob você, te sustentando. Confie no tempo do Senhor e na medicina divina que opera no oculto.",
+                oracao: "🙏 Oração rápida: Pai celestial, me dá paciência e fé enquanto aguardo a minha cura completa. Em Ti está a minha força. Amém."
+            }
+        ],
+        familia: [
+            {
+                versiculo: '"Creia no Senhor Jesus, e serão salvos, você e os de sua casa."',
+                referencia: "Atos 16:31",
+                consolo: "As batalhas dentro do lar são as que mais doem, mas nenhuma família está fora do alcance da restauração divina. Continue orando pelos seus; onde há amor e fé, Deus faz o milagre acontecer.",
+                oracao: "🙏 Oração rápida: Pai, derrama a Tua paz sobre a minha casa. Protege minha família de toda divisão e maldade. Amém."
+            },
+            {
+                versiculo: '"Acima de tudo, porém, revistam-se do amor, que é o elo perfeito."',
+                referencia: "Colossenses 3:14",
+                consolo: "O perdão e o amor são as maiores armas contra as crises familiares. Quando o diálogo humano falha, a oração constrói pontes invisíveis que unem os corações quebrados.",
+                oracao: "🙏 Oração rápida: Senhor, restaura a união na minha casa. Que o Teu amor cure os ressentimentos e traga harmonia. Amém."
+            },
+            {
+                versiculo: '"Como é bom e agradável quando os irmãos vivem em união!"',
+                referencia: "Salmos 133:1",
+                consolo: "Deus tem um plano de paz para o seu lar. Não desista da sua família por causa das brigas de hoje. Entregue cada parente nas mãos do Senhor e deixe a graça dEle transformar o ambiente.",
+                oracao: "🙏 Oração rápida: Meu Deus, afasta toda contenda e desentendimento do meu lar. Que a nossa casa seja um pedaço do céu. Amém."
+            }
+        ],
+        desesperado: [
+            {
+                versiculo: '"Porque sou eu que conheço os planos que tenho para vocês", diz o Senhor, "planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro."',
+                referencia: "Jeremias 29:11",
+                consolo: "Quando tudo parece fechar ao redor e a esperança falha, Deus continua trabalhando nos bastidores. Esse não é o fim da sua história, é apenas um capítulo de superação. O socorro está a caminho.",
+                oracao: "🙏 Oração rápida: Senhor, quando eu não ver saída, me lembra que o Senhor é a própria porta. Sustenta a minha esperança. Amém."
+            },
+            {
+                versiculo: '"Por que você está assim tão triste, ó minha alma? Por que está assim tão perturbada dentro de mim? Ponha a sua esperança em Deus!"',
+                referencia: "Salmos 42:11",
+                consolo: "O desespero tenta embaçar a nossa visão para que não enxerguemos a saída. Mas respire fundo: Deus nunca perdeu uma batalha e não vai te abandonar logo agora. Acalme o seu coração.",
+                oracao: "🙏 Oração rápida: Pai, arranca esse desespero do meu peito. Me devolve a certeza de que tudo vai ficar bem. Amém."
+            },
+            {
+                versiculo: '"Ainda que a minha mente e o meu corpo desfaleçam, Deus é a força do meu coração e a minha herança para sempre."',
+                referencia: "Salmos 73:26",
+                consolo: "Quando tudo ao seu redor parecer desmoronar, lembre-se de que a sua base não é deste mundo. A sua rocha é Deus, e quem está firmado nEle jamais será destruído pelas tempestades da vida.",
+                oracao: "🙏 Oração rápida: Senhor, sê Tu a minha rocha inabalável neste momento de crise. Confio na Tua salvação. Amém."
+            }
+        ],
+        perdido: [
+            {
+                versiculo: '"O Senhor te guiará constantemente; satisfará os teus desejos numa terra ressequida... Você será como um jardim bem regado..."',
+                referencia: "Isaías 58:11",
+                consolo: "Tomar decisões difíceis sem saber para onde ir pode gerar angústia, mas você não caminha sozinho na escuridão. Peça direção ao Espírito Santo; Ele iluminará o seu próximo passo com clareza.",
+                oracao: "🙏 Oração rápida: Pai, ilumina a minha mente e os meus passos. Me mostra qual caminho devo seguir e tira toda confusão. Amém."
+            },
+            {
+                versiculo: '"Lâmpada para os meus pés é tua palavra, e luz para o meu caminho."',
+                referencia: "Salmos 119:105",
+                consolo: "Você não precisa ver a estrada inteira agora, só precisa da luz suficiente para dar o próximo passo. Quando nos sentimos perdidos, a Palavra de Deus funciona como uma bússola infalível para a nossa vida.",
+                oracao: "🙏 Oração rápida: Senhor, guia os meus pés para longe dos abismos. Me ensina a tomar decisões que agradem ao Teu coração. Amém."
+            },
+            {
+                versiculo: '"Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento; reconheça o Senhor em todos os seus caminhos, e ele endireitará as suas veredas."',
+                referencia: "Provérbios 3:5-6",
+                consolo: "Quando a nossa lógica humana falha e não sabemos qual direção tomar, a melhor escolha é soltar o volante e deixar Deus guiar. Ele sabe exatamente onde está a sua felicidade e realização.",
+                oracao: "🙏 Oração rápida: Meu Deus, entrego o rumo da minha vida nas Tuas mãos. Endireita os meus caminhos e me conduz em paz. Amém."
+            }
+        ],
+        grato: [
+            {
+                versiculo: '"Deem graças ao Senhor, porque ele é bom. O seu amor dura para sempre!"',
+                referencia: "Salmos 136:1",
+                consolo: "A gratidão abre as janelas do céu! Reconhecer o cuidado de Deus nos pequenos detalhes do dia a dia atrai ainda mais bênçãos e mantém o coração blindado contra o desânimo.",
+                oracao: "🙏 Oração rápida: Obrigada, Senhor, pelo fôlego de vida, pelo pão na mesa e pelo Teu amor incondicional. Amém."
+            },
+            {
+                versiculo: '"Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco."',
+                referencia: "1 Tessalonicenses 5:18",
+                consolo: "Um coração grato transforma coisas simples em grandes milagres. Quando agradecemos até pelas pequenas lutas vencidas, demonstramos maturidade e fé para receber bênçãos ainda maiores.",
+                oracao: "🙏 Oração rápida: Pai, meu coração transborda de gratidão por tudo o que fizeste e ainda farás na minha história. Amém."
+            },
+            {
+                versiculo: '"Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios."',
+                referencia: "Salmos 103:2",
+                consolo: "Nunca perca o hábito de olhar para trás e lembrar de quantos livramentos e vitórias Deus já te concedeu. A gratidão é a chave que mantém a porta das bênçãos sempre aberta na sua vida.",
+                oracao: "🙏 Oração rápida: Senhor, que eu nunca me esqueça de onde me tiraste e de todo o amor com que me sustentas diariamente. Amém."
+            }
+        ]
     };
+
+    // Objeto para guardar qual foi a última mensagem mostrada para cada sentimento
+    let ultimoIndice = {};
 
     function gerarPalavra(sentimento) {
         document.querySelectorAll('.btn-sentiment').forEach(btn => btn.classList.remove('active'));
         event.target.classList.add('active');
 
-        const dados = baseDeDados[sentimento];
+        const listaDeMensagens = baseDeDados[sentimento];
+        
+        // Sorteia um número entre 0 e 2
+        let indiceSorteado = Math.floor(Math.random() * listaDeMensagens.length);
+        
+        // Se o usuário clicou de novo no mesmo botão e sorteou a MESMA mensagem anterior, muda para a próxima!
+        if (ultimoIndice[sentimento] === indiceSorteado && listaDeMensagens.length > 1) {
+            indiceSorteado = (indiceSorteado + 1) % listaDeMensagens.length;
+        }
+        
+        // Salva o índice atual na memória
+        ultimoIndice[sentimento] = indiceSorteado;
+
+        const dados = listaDeMensagens[indiceSorteado];
         
         document.getElementById('texto-versiculo').innerText = dados.versiculo;
         document.getElementById('texto-referencia').innerText = dados.referencia;
