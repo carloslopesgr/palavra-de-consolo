@@ -27,7 +27,7 @@
         }
         .container {
             background-color: var(--card-bg);
-            max-width: 550px;
+            max-width: 580px;
             width: 100%;
             padding: 30px;
             border-radius: 16px;
@@ -47,19 +47,23 @@
         .buttons-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 30px;
         }
         .btn-sentiment {
             background-color: #eef2f7;
             border: 2px solid transparent;
             color: var(--primary);
-            padding: 14px 10px;
-            font-size: 15px;
+            padding: 12px 8px;
+            font-size: 14px;
             font-weight: 600;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.2s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .btn-sentiment:hover, .btn-sentiment.active {
             background-color: var(--primary);
@@ -124,6 +128,7 @@
             justify-content: center;
             gap: 10px;
             text-decoration: none;
+            box-sizing: border-box;
         }
         .btn-share:hover { background-color: #1ebc57; }
         /* ESPAÇO PARA O BANNER DO ADSENSE */
@@ -135,23 +140,30 @@
             font-size: 12px;
             color: #aaa;
         }
+        @media (max-width: 480px) {
+            .buttons-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>🙏 Palavra de Consolo Diária</h1>
-    <p class="subtitle">Como está o seu coração agora? Clique no que mais se aproxima do seu sentimento para receber uma mensagem de Deus.</p>
+    <p class="subtitle">Como está o seu coração agora? Clique no que mais se aproxima do seu sentimento para receber uma mensagem de fé.</p>
 
     <!-- Espaço para seu primeiro anúncio do Google AdSense aqui -->
     <div class="ads-space">[ Espaço reservado para Anúncio AdSense ]</div>
 
     <div class="buttons-grid">
         <button class="btn-sentiment" onclick="gerarPalavra('ansioso')">😟 Ansioso / Preocupado</button>
-        <button class="btn-sentiment" onclick="gerarPalavra('medo')">😨 Com Medo</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('medo')">😨 Com Medo / Assustado</button>
         <button class="btn-sentiment" onclick="gerarPalavra('triste')">😢 Triste / Em Luto</button>
-        <button class="btn-sentiment" onclick="gerarPalavra('cansado')">sigh Cansado / Sem Forças</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('cansado')">🥱 Cansado / Sem Forças</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('dividas')">💸 Endividado / Em Crise</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('doente')">🩹 Doente / Buscando Cura</button>
         <button class="btn-sentiment" onclick="gerarPalavra('familia')">🏠 Crise na Família</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('desesperado')">💔 Desesperado</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('perdido')">🧭 Perdido / Sem Rumo</button>
         <button class="btn-sentiment" onclick="gerarPalavra('grato')">✨ Grato / Esperançoso</button>
     </div>
 
@@ -196,11 +208,35 @@
             consolo: "Você não precisa ser forte o tempo todo. Quando suas forças físicas e emocionais se esgotam, é a graça de Deus que te mantém em pé. Permita-se descansar nos braços do Pai hoje.",
             oracao: "🙏 Oração rápida: Senhor, renova as minhas energias. Quando eu me sentir fraco, seja Tu a minha força. Amém."
         },
+        dividas: {
+            versiculo: '"O meu Deus suprirá todas as necessidades de vocês, de acordo com as suas gloriosas riquezas em Cristo Jesus."',
+            referencia: "Filipenses 4:19",
+            consolo: "A escassez e as dívidas tiram o nosso sono e tentam roubar a nossa paz. Mas lembre-se: a sua provisão maior não vem do mundo, vem de Deus. Peça sabedoria para administrar o momento e confie que o Senhor abrirá portas e trará o sustento no tempo certo.",
+            oracao: "🙏 Oração rápida: Pai, entrego a minha vida financeira em tuas mãos. Me dá sabedoria, portas abertas e paz para atravessar esse momento. Amém."
+        },
+        doente: {
+            versiculo: '"Senhor meu Deus, a ti clamei por socorro, e tu me curaste."',
+            referencia: "Salmos 30:2",
+            consolo: "A enfermidade pode abalar o corpo, mas não pode destruir a fé de quem confia no Criador. Deus é o médico dos médicos e ouve cada oração feita em silêncio no leito da dor. Creia no poder da restauração e da paz que Ele derrama sobre você hoje.",
+            oracao: "🙏 Oração rápida: Senhor Deus, estende a Tua mão de cura sobre o meu corpo e sobre a minha vida. Restaura a minha saúde física e espiritual. Amém."
+        },
         familia: {
             versiculo: '"Creia no Senhor Jesus, e serão salvos, você e os de sua casa."',
             referencia: "Atos 16:31",
             consolo: "As batalhas dentro do lar são as que mais doem, mas nenhuma família está fora do alcance da restauração divina. Continue orando pelos seus; onde há amor e fé, Deus faz o milagre acontecer.",
             oracao: "🙏 Oração rápida: Pai, derrama a Tua paz sobre a minha casa. Protege minha família de toda divisão e maldade. Amém."
+        },
+        desesperado: {
+            versiculo: '"Porque sou eu que conheço os planos que tenho para vocês", diz o Senhor, "planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro."',
+            referencia: "Jeremias 29:11",
+            consolo: "Quando tudo parece fechar ao redor e a esperança falha, Deus continua trabalhando nos bastidores. Esse não é o fim da sua história, é apenas um capítulo de superação. Não desista agora, o socorro está a caminho.",
+            oracao: "🙏 Oração rápida: Senhor, quando eu não ver saída, me lembra que o Senhor é a própria porta. Sustenta a minha esperança hoje. Amém."
+        },
+        perdido: {
+            versiculo: '"O Senhor te guiará constantemente; satisfará os teus desejos numa terra ressequida e fortalecerá os teus ossos. Você será como um jardim bem regado..."',
+            referencia: "Isaías 58:11",
+            consolo: "Tomar decisões difíceis sem saber para onde ir pode gerar angústia, mas você não caminha sozinho na escuridão. Peça direção ao Espírito Santo; Ele iluminará o seu próximo passo com clareza e paz no coração.",
+            oracao: "🙏 Oração rápida: Pai, ilumina a minha mente e os meus passos. Me mostra qual caminho devo seguir e tira toda confusão de mim. Amém."
         },
         grato: {
             versiculo: '"Deem graças ao Senhor, porque ele é bom. O seu amor dura para sempre!"',
@@ -211,7 +247,6 @@
     };
 
     function gerarPalavra(sentimento) {
-        // Remove a classe ativa de todos os botões e adiciona no clicado
         document.querySelectorAll('.btn-sentiment').forEach(btn => btn.classList.remove('active'));
         event.target.classList.add('active');
 
@@ -222,15 +257,11 @@
         document.getElementById('texto-consolo').innerText = dados.consolo;
         document.getElementById('texto-oracao').innerText = dados.oracao;
         
-        // Configura o botão do WhatsApp com o texto pronto
         const textoWhatsApp = `✨ *Palavra para o seu dia* ✨\n\n${dados.versiculo} (${dados.referencia})\n\n_${dados.consolo}_\n\n👇 *Receba uma palavra para o seu coração também:* \n` + window.location.href;
         document.getElementById('btn-share-whatsapp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoWhatsApp)}`;
 
-        // Exibe a caixa de resultado
         const resultBox = document.getElementById('result-box');
         resultBox.style.display = 'block';
-        
-        // Rola a página suavemente até o resultado (ótimo para celulares)
         resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 </script>
