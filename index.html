@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palavra de Consolo Diária - Mensagem de Fé e Esperança</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #4a6fa5;
+            --primary-hover: #3b5984;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent: #d4af37;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 95vh;
+        }
+        .container {
+            background-color: var(--card-bg);
+            max-width: 550px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .btn-sentiment {
+            background-color: #eef2f7;
+            border: 2px solid transparent;
+            color: var(--primary);
+            padding: 14px 10px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-sentiment:hover, .btn-sentiment.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(74, 111, 165, 0.3);
+        }
+        #result-box {
+            display: none;
+            background-color: #fcfbf7;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .versiculo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        .referencia {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .consolo {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .oracao {
+            font-size: 14px;
+            background-color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px dashed #ccc;
+            color: #555;
+        }
+        .btn-share {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .btn-share:hover { background-color: #1ebc57; }
+        /* ESPAÇO PARA O BANNER DO ADSENSE */
+        .ads-space {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fafafa;
+            border: 1px dashed #ddd;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🙏 Palavra de Consolo Diária</h1>
+    <p class="subtitle">Como está o seu coração agora? Clique no que mais se aproxima do seu sentimento para receber uma mensagem de Deus.</p>
+
+    <!-- Espaço para seu primeiro anúncio do Google AdSense aqui -->
+    <div class="ads-space">[ Espaço reservado para Anúncio AdSense ]</div>
+
+    <div class="buttons-grid">
+        <button class="btn-sentiment" onclick="gerarPalavra('ansioso')">😟 Ansioso / Preocupado</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('medo')">😨 Com Medo</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('triste')">😢 Triste / Em Luto</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('cansado')">sigh Cansado / Sem Forças</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('familia')">🏠 Crise na Família</button>
+        <button class="btn-sentiment" onclick="gerarPalavra('grato')">✨ Grato / Esperançoso</button>
+    </div>
+
+    <div id="result-box">
+        <div class="versiculo" id="texto-versiculo"></div>
+        <div class="referencia" id="texto-referencia"></div>
+        <div class="consolo" id="texto-consolo"></div>
+        <div class="oracao" id="texto-oracao"></div>
+        
+        <!-- Espaço para anúncio logo após o resultado (alta conversão) -->
+        <div class="ads-space">[ Espaço reservado para Anúncio AdSense ]</div>
+
+        <a id="btn-share-whatsapp" class="btn-share" href="#" target="_blank">
+            📲 Compartilhar esta Palavra no WhatsApp
+        </a>
+    </div>
+</div>
+
+<script>
+    const baseDeDados = {
+        ansioso: {
+            versiculo: '"Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, com ação de graças, apresentem seus pedidos a Deus."',
+            referencia: "Filipenses 4:6",
+            consolo: "A ansiedade tenta nos convencer de que estamos sozinhos no controle de tudo. Mas Deus te lembra hoje que o fardo não é só seu. Entregue o dia de amanhã nas mãos dEle, pois Ele já preparou o caminho.",
+            oracao: "🙏 Oração rápida: Senhor, cala o barulho dos meus pensamentos e me dá a paz que excede todo o entendimento. Amém."
+        },
+        medo: {
+            versiculo: '"Por que você está com medo? Não fui eu que ordenei? Seja forte e corajoso! Não se apavore nem desanime, pois o Senhor, o seu Deus, estará com você por onde você andar."',
+            referencia: "Josué 1:9",
+            consolo: "O medo é natural da condição humana, mas a coragem vem de saber quem está ao seu lado. Se Deus te chamou para atravessar esse deserto, Ele mesmo te dará as armas e o escudo para vencer.",
+            oracao: "🙏 Oração rápida: Pai, afasta todo pavor do meu coração. Que a Tua presença seja maior que os meus medos. Amém."
+        },
+        triste: {
+            versiculo: '"O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido."',
+            referencia: "Salmos 34:18",
+            consolo: "Sua dor não passa despercebida pelos olhos de Deus. Mesmo no silêncio e nas lágrimas que ninguém vê, Ele está te sustentando. O choro pode durar uma noite, mas a alegria virá pela manhã.",
+            oracao: "🙏 Oração rápida: Deus, cura as feridas do meu peito. Transforma essa tristeza em testemunho e me dá consolo. Amém."
+        },
+        cansado: {
+            versiculo: '"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."',
+            referencia: "Mateus 11:28",
+            consolo: "Você não precisa ser forte o tempo todo. Quando suas forças físicas e emocionais se esgotam, é a graça de Deus que te mantém em pé. Permita-se descansar nos braços do Pai hoje.",
+            oracao: "🙏 Oração rápida: Senhor, renova as minhas energias. Quando eu me sentir fraco, seja Tu a minha força. Amém."
+        },
+        familia: {
+            versiculo: '"Creia no Senhor Jesus, e serão salvos, você e os de sua casa."',
+            referencia: "Atos 16:31",
+            consolo: "As batalhas dentro do lar são as que mais doem, mas nenhuma família está fora do alcance da restauração divina. Continue orando pelos seus; onde há amor e fé, Deus faz o milagre acontecer.",
+            oracao: "🙏 Oração rápida: Pai, derrama a Tua paz sobre a minha casa. Protege minha família de toda divisão e maldade. Amém."
+        },
+        grato: {
+            versiculo: '"Deem graças ao Senhor, porque ele é bom. O seu amor dura para sempre!"',
+            referencia: "Salmos 136:1",
+            consolo: "A gratidão abre as janelas do céu! Reconhecer o cuidado de Deus nos pequenos detalhes do dia a dia atrai ainda mais bênçãos e mantém o coração blindado contra o desânimo.",
+            oracao: "🙏 Oração rápida: Obrigada, Senhor, pelo fôlego de vida, pelo pão na mesa e pelo Teu amor incondicional. Amém."
+        }
+    };
+
+    function gerarPalavra(sentimento) {
+        // Remove a classe ativa de todos os botões e adiciona no clicado
+        document.querySelectorAll('.btn-sentiment').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const dados = baseDeDados[sentimento];
+        
+        document.getElementById('texto-versiculo').innerText = dados.versiculo;
+        document.getElementById('texto-referencia').innerText = dados.referencia;
+        document.getElementById('texto-consolo').innerText = dados.consolo;
+        document.getElementById('texto-oracao').innerText = dados.oracao;
+        
+        // Configura o botão do WhatsApp com o texto pronto
+        const textoWhatsApp = `✨ *Palavra para o seu dia* ✨\n\n${dados.versiculo} (${dados.referencia})\n\n_${dados.consolo}_\n\n👇 *Receba uma palavra para o seu coração também:* \n` + window.location.href;
+        document.getElementById('btn-share-whatsapp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoWhatsApp)}`;
+
+        // Exibe a caixa de resultado
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        
+        // Rola a página suavemente até o resultado (ótimo para celulares)
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+</script>
+
+</body>
+</html>
